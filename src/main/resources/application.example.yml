@@ -1,0 +1,45 @@
+# Example configuration file
+# Copy this to application.yml and fill in your actual values
+# DO NOT commit application.yml with real secrets to version control
+
+spring:
+  application:
+    name: expense-tracker-api
+  
+  datasource:
+    url: jdbc:postgresql://localhost:5432/expenses
+    username: postgres
+    password: YOUR_PASSWORD_HERE
+    driver-class-name: org.postgresql.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+server:
+  port: 8080
+
+# JWT Configuration
+jwt:
+  secret: YOUR_256_BIT_SECRET_KEY_HERE
+  expiration: 86400000  # 24 hours in milliseconds
+
+# OpenAPI Configuration
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+    tagsSorter: alpha
+
+# Logging
+logging:
+  level:
+    com.iker.expensetracker: DEBUG
+    org.springframework.security: DEBUG
